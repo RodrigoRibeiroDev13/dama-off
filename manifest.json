@@ -1,0 +1,11 @@
+{
+  "name": "Dama Offline",
+  "short_name": "Dama",
+  "description": "Jogo de damas offline contra a inteligência artificial.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "icons": []
+}

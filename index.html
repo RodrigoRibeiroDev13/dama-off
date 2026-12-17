@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Jogo de damas offline contra a inteligência artificial.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>Dama Offline</title>
+</head>
+<body class="wallpaper-classic">
+  <section id="homeScreen" class="home-screen">
+    <div class="home-content">
+      <div class="home-logo" aria-hidden="true">♟</div>
+      <p class="home-kicker">DESAFIE A INTELIGÊNCIA ARTIFICIAL</p>
+      <h1>DAMA <span>OFFLINE</span></h1>
+      <p class="home-subtitle">Diversão estratégica, a qualquer hora e sem internet.</p>
+      <nav class="home-menu" aria-label="Menu principal">
+        <button class="home-btn primary" onclick="enterGame()">▶ JOGAR</button>
+        <button class="home-btn" onclick="continueGame()">↻ CONTINUAR</button>
+        <button class="home-btn" onclick="openSection('settings')">⚙ CONFIGURAÇÕES</button>
+        <button class="home-btn" onclick="openSection('shop')">✦ LOJA DE SKINS</button>
+        <button class="home-btn" onclick="openSection('ranking')">🏆 RANKING</button>
+        <button class="home-btn" onclick="openSection('stats')">📊 ESTATÍSTICAS</button>
+        <button class="home-btn" onclick="openSection('help')">? COMO JOGAR</button>
+      </nav>
+      <p class="home-footer">Jogo local • Progresso salvo neste dispositivo</p>
+    </div>
+  </section>
+
+  <main id="gameScreen" class="app hidden">
+    <header class="topbar">
+      <div>
+        <div class="brand-mark">D</div>
+        <div class="brand-copy"><strong>DAMA OFFLINE</strong><small>Estratégia em cada movimento</small></div>
+      </div>
+      <button class="btn btn-quiet" onclick="backHome()">⌂ Menu inicial</button>
+    </header>
+
+    <section class="game-layout">
+      <div class="play-column">
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">PARTIDA</p>
+            <h2>Tabuleiro</h2>
+          </div>
+          <span id="levelLabel" class="level-pill">Nível: Médio</span>
+        </div>
+        <div class="board-frame">
+          <div id="board" class="board" role="grid" aria-label="Tabuleiro de damas"></div>
+        </div>
+        <div class="turn-card">
+          <span class="turn-dot"></span>
+          <div><strong id="turnLabel">Sua vez • Vermelhas</strong><p id="message" aria-live="polite">Escolha uma peça vermelha para começar.</p></div>
+        </div>
+        <div class="game-actions">
+          <button id="newGame" class="btn btn-primary">＋ Nova partida</button>
+          <button id="undo" class="btn">↶ Desfazer</button>
+          <button id="hint" class="btn">✧ Dica</button>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel group">
+          <div class="panel-title"><span>⚙</span><div><h3>Configurações</h3><p>Ajuste sua partida</p></div></div>
+          <label class="field-label" for="difficulty">Dificuldade da IA</label>
+          <select id="difficulty" class="control">
+            <option value="1">Fácil</option><option value="2" selected>Médio</option>
+            <option value="3">Difícil</option><option value="4">Mestre</option>
+          </select>
+          <label class="field-label" for="wallpaper">Tema do tabuleiro</label>
+          <select id="wallpaper" class="control">
+            <option value="classic">Clássico</option><option value="forest">Floresta</option>
+            <option value="ocean">Oceano</option><option value="sunset">Pôr do sol</option>
+            <option value="midnight">Meia-noite</option>
+          </select>
+          <label class="field-label" for="musicTrack">Trilha sonora</label>
+          <select id="musicTrack" class="control">
+            <option value="fantasy">Fantasia</option><option value="calm">Calma</option>
+            <option value="adventure">Aventura</option>
+          </select>
+          <div class="toggle-row"><button id="musicToggle" class="btn btn-wide">♫ Música: desligada</button></div>
+          <div class="toggle-row"><button id="soundToggle" class="btn btn-wide">🔔 Efeitos: ligados</button></div>
+        </section>
+
+        <section class="panel group">
+          <div class="panel-title"><span>✦</span><div><h3>Loja de skins</h3><p>Personalize suas peças</p></div></div>
+          <div id="coins" class="coin-count">0 moedas</div>
+          <div id="shop" class="shop-grid"></div>
+        </section>
+
+        <section class="panel stats-wrap">
+          <div class="panel-title"><span>▥</span><div><h3>Estatísticas</h3><p>Seu desempenho</p></div></div>
+          <div class="stats-grid">
+            <div class="stat"><strong id="wins">0</strong><span>Vitórias</span></div>
+            <div class="stat"><strong id="losses">0</strong><span>Derrotas</span></div>
+            <div class="stat"><strong id="draws">0</strong><span>Empates</span></div>
+          </div>
+        </section>
+
+        <section class="panel ranking-wrap">
+          <div class="panel-title"><span>🏆</span><div><h3>Ranking recente</h3><p>Suas últimas partidas</p></div></div>
+          <ol id="ranking" class="ranking-list"><li>Jogue uma partida para entrar.</li></ol>
+        </section>
+
+        <section class="panel help-panel">
+          <div class="panel-title"><span>?</span><div><h3>Como jogar</h3><p>Regras básicas</p></div></div>
+          <ul class="help-list">
+            <li>Toque em uma peça vermelha para ver os movimentos possíveis.</li>
+            <li>As peças comuns avançam na diagonal; ao chegar ao outro lado viram damas.</li>
+            <li>Capturas são obrigatórias. Se houver captura em sequência, continue com a mesma peça.</li>
+            <li>Use <strong>Dica</strong> para destacar uma jogada possível e <strong>Desfazer</strong> para voltar.</li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+    <footer class="app-footer">DAMA OFFLINE · Partidas e configurações ficam salvas neste navegador.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
