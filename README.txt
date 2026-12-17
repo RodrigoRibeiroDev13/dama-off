@@ -1,20 +1,5 @@
 DAMA OFFLINE — PWA
 
-Conteúdo:
-- index.html: jogo completo.
-- manifest.json: configuração para instalação como PWA.
-- sw.js: cache offline.
-- ícones PNG: ícones de instalação.
-
-COMO USAR
-1. Extraia todos os arquivos mantendo-os na mesma pasta.
-2. Publique a pasta em um endereço HTTPS (por exemplo, GitHub Pages ou Firebase Hosting).
-   Para testar no computador, use um servidor local; abrir index.html como arquivo pode
-   permitir jogar, mas não habilita a instalação PWA nem o cache offline.
-3. Abra o endereço uma vez com internet. Aguarde o carregamento e escolha "Instalar app"
-   ou "Adicionar à tela inicial" no menu do navegador.
-4. Depois disso, o jogo abre sem internet.
-
 REGRAS E RECURSOS
 - Tabuleiro 8x8, peças vermelhas contra peças pretas.
 - Capturas obrigatórias e damas com movimento longo na diagonal.
